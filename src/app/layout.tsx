@@ -1,28 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import ServiceWorkerRegistration from "@/components/ServiceWorkerRegistration";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "BrowserOS — Your Desktop in the Browser",
+  title: "Second Story — A Life Simulator",
   description:
-    "BrowserOS is a full desktop operating system running entirely in your browser. Complete with window management, virtual filesystem, terminal, code editor, and an app gallery.",
-  manifest: "/manifest.json",
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: "black-translucent",
-    title: "BrowserOS",
-  },
+    "A thoughtful, branching life simulator. Make choices, meet people, and see where each year takes you.",
+  icons: { icon: "/favicon.svg" },
 };
 
 export const viewport: Viewport = {
@@ -41,14 +24,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
-      <head>
-        <link rel="icon" href="/icons/icon-32.png" />
-        <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-      </head>
       <body className="h-full overflow-hidden bg-black text-white font-sans">
-        <ServiceWorkerRegistration />
         {children}
       </body>
     </html>
