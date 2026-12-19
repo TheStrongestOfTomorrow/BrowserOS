@@ -1,4 +1,4 @@
-name: Deploy BrowserOS to GitHub Pages
+name: Deploy SecondLife to GitHub Pages
 
 on:
   push:
@@ -34,12 +34,6 @@ jobs:
         env:
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
         run: npm run build
-
-      - name: Add service worker
-        run: |
-          cp public/sw.js out/sw.js
-          cp public/manifest.json out/manifest.json
-          cp -r public/icons out/icons/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

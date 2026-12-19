@@ -2,10 +2,10 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Second Story — A Life Simulator",
+  title: "SecondLife — A Life Simulator",
   description:
     "A thoughtful, branching life simulator. Make choices, meet people, and see where each year takes you.",
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/favicon.svg` },
 };
 
 export const viewport: Viewport = {
@@ -26,7 +26,7 @@ export default function RootLayout({
       lang="en"
       className="h-full antialiased"
     >
-      <body className="h-full overflow-hidden bg-black text-white font-sans">
+      <body className="min-h-screen bg-[#f6f3ec] text-[#25251f] font-sans">
         {children}
       </body>
     </html>
