@@ -10,8 +10,9 @@
 
 html,
 body {
-  overflow: hidden;
-  overscroll-behavior: none;
+  min-height: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
 }
 
 /* Custom scrollbar */

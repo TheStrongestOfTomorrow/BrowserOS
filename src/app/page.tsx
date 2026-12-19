@@ -38,7 +38,7 @@ export default function Home() {
   const [notice, setNotice] = useState("");
   const [tab, setTab] = useState<"life" | "people" | "work">("life");
   useEffect(() => {
-    if (life) localStorage.setItem("second-story-save", JSON.stringify(life));
+    if (life) localStorage.setItem("secondlife-save", JSON.stringify(life));
   }, [life]);
 
   const currentEvent = useMemo(() => life && !life.gameOver ? eventDeck[life.eventIndex] : undefined, [life]);
@@ -47,10 +47,10 @@ export default function Home() {
 
   function startLife() { const next = makeLife(name, hometown); setLife(next); setNotice(""); }
   function continueLife() {
-    const saved = localStorage.getItem("second-story-save");
-    if (saved) { try { setLife(JSON.parse(saved) as Life); } catch { localStorage.removeItem("second-story-save"); } }
+    const saved = localStorage.getItem("secondlife-save");
+    if (saved) { try { setLife(JSON.parse(saved) as Life); } catch { localStorage.removeItem("secondlife-save"); } }
   }
-  function resetLife() { localStorage.removeItem("second-story-save"); setLife(null); setNotice(""); }
+  function resetLife() { localStorage.removeItem("secondlife-save"); setLife(null); setNotice(""); }
 
   function applyChoice(choice: Choice) {
     if (!life || !currentEvent) return;
@@ -121,7 +121,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#f6f3ec] text-[#25251f] px-4 py-5 md:px-8 md:py-8">
       <div className="max-w-6xl mx-auto">
-        <header className="flex items-center justify-between mb-6"><div className="flex items-center gap-3"><div className="w-10 h-10 rounded-xl bg-[#29392b] text-white grid place-items-center text-xl">✳</div><div><div className="font-semibold tracking-tight">Second Story</div><div className="text-[11px] text-[#8a897f]">A life, one year at a time</div></div></div><button onClick={resetLife} className="text-xs text-[#8a897f] hover:text-[#29392b] flex items-center gap-1.5"><RotateCcw size={13}/> Start over</button></header>
+        <header className="flex items-center justify-between mb-6"><div className="flex items-center gap-3"><div className="w-10 h-10 rounded-xl bg-[#29392b] text-white grid place-items-center text-xl">✳</div><div><div className="font-semibold tracking-tight">SecondLife</div><div className="text-[11px] text-[#8a897f]">A life, one year at a time</div></div></div><button onClick={resetLife} className="text-xs text-[#8a897f] hover:text-[#29392b] flex items-center gap-1.5"><RotateCcw size={13}/> Start over</button></header>
         <div className="grid lg:grid-cols-[1fr_320px] gap-5 items-start">
           <section className="space-y-5">
             <div className="bg-white border border-[#e8e3d9] rounded-2xl p-6 md:p-8 shadow-sm">
@@ -137,9 +137,9 @@ export default function Home() {
             </div>
             <div className="bg-white border border-[#e8e3d9] rounded-2xl p-5 shadow-sm"><div className="text-[10px] uppercase tracking-[.2em] text-[#a09e94] font-bold">Moments along the way</div><div className="mt-3 space-y-3 max-h-52 overflow-y-auto pr-1">{life.log.slice(-5).reverse().map((entry, i) => <div key={`${entry}-${i}`} className="flex gap-3 text-xs text-[#77766e] leading-relaxed"><span className="text-[#82977b] mt-0.5">✳</span><span>{entry}</span></div>)}</div></div>
           </section>
-          <aside className="space-y-4"><div className="bg-[#29392b] text-white rounded-2xl p-5"><div className="text-[10px] uppercase tracking-[.2em] text-[#bdcbb9]">A thought to carry</div><p className="mt-3 text-lg leading-snug font-medium">“You don’t have to have it all figured out to take the next step.”</p><div className="mt-4 text-[10px] text-[#a4b59f]">SECOND STORY · FIELD NOTES</div></div><div className="bg-white border border-[#e8e3d9] rounded-2xl p-5"><div className="flex items-center gap-2 text-xs font-semibold"><Sparkles size={14} className="text-[#82977b]"/> YOUR STORY</div><div className="mt-4 space-y-3 text-xs"><div className="flex justify-between"><span className="text-[#96948a]">Chapter</span><span className="font-medium">{life.age < 13 ? "Childhood" : life.age < 20 ? "Coming of age" : life.age < 40 ? "Early adulthood" : life.age < 60 ? "Middle years" : "Later life"}</span></div><div className="flex justify-between"><span className="text-[#96948a]">Years lived</span><span className="font-medium">{life.age}</span></div><div className="flex justify-between"><span className="text-[#96948a]">Choices made</span><span className="font-medium">{life.log.length - 1}</span></div></div></div><div className="text-[10px] text-[#aaa89e] leading-relaxed px-1">A work in progress. Your save lives in this browser. Choices shape the story; there are many paths still to come.</div></aside>
+          <aside className="space-y-4"><div className="bg-[#29392b] text-white rounded-2xl p-5"><div className="text-[10px] uppercase tracking-[.2em] text-[#bdcbb9]">A thought to carry</div><p className="mt-3 text-lg leading-snug font-medium">“You don’t have to have it all figured out to take the next step.”</p><div className="mt-4 text-[10px] text-[#a4b59f]">SECONDLIFE · FIELD NOTES</div></div><div className="bg-white border border-[#e8e3d9] rounded-2xl p-5"><div className="flex items-center gap-2 text-xs font-semibold"><Sparkles size={14} className="text-[#82977b]"/> YOUR STORY</div><div className="mt-4 space-y-3 text-xs"><div className="flex justify-between"><span className="text-[#96948a]">Chapter</span><span className="font-medium">{life.age < 13 ? "Childhood" : life.age < 20 ? "Coming of age" : life.age < 40 ? "Early adulthood" : life.age < 60 ? "Middle years" : "Later life"}</span></div><div className="flex justify-between"><span className="text-[#96948a]">Years lived</span><span className="font-medium">{life.age}</span></div><div className="flex justify-between"><span className="text-[#96948a]">Choices made</span><span className="font-medium">{life.log.length - 1}</span></div></div></div><div className="text-[10px] text-[#aaa89e] leading-relaxed px-1">A work in progress. Your save lives in this browser. Choices shape the story; there are many paths still to come.</div></aside>
         </div>
-        <footer className="max-w-6xl mx-auto mt-7 text-center text-[10px] tracking-wide text-[#aaa89e]">SECOND STORY · YOUR LIFE, YOUR CHOICES</footer>
+        <footer className="max-w-6xl mx-auto mt-7 text-center text-[10px] tracking-wide text-[#aaa89e]">SECONDLIFE · YOUR LIFE, YOUR CHOICES</footer>
       </div>
       <style jsx global>{`@keyframes fade { from { opacity:0; transform:translateY(5px) } to { opacity:1; transform:translateY(0) } }`}</style>
     </main>
